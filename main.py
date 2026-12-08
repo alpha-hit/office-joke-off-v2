@@ -19,16 +19,19 @@ DECISION_LOG = [
 ]
 
 
+def count_phrase(name, n):
+    """Render one count from the log, singular when the count is one."""
+    label = name[:-1] if n == 1 and name.endswith("s") else name
+    return f"{n} {label}"
+
+
 def build_joke():
     """Assemble the single sentence from the decision log's own counts."""
-    counts = {name: n for name, n, _ in DECISION_LOG}
-    days = counts["days"]
-    threads = counts["threads"]
-    meetings = counts["meetings"]
+    parts = [count_phrase(name, n) for name, n, _ in DECISION_LOG]
+    costs = ", ".join(parts[:-1]) + f", and {parts[-1]}"
     return (
         "We went async-first to kill meetings, so now every decision costs "
-        f"{days} days, {threads} threads, and {meetings} meeting to agree "
-        "we should have just had the meeting."
+        f"{costs} to agree we should have just had the meeting."
     )
 
 
